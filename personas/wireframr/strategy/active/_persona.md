@@ -1,8 +1,8 @@
 # Persona: Wireframr.io (Product Brand)
 
 > **Active from:** Mar 3, 2026
-> **Global reference:** `strategy/_core-principles.md` — anti-AI detection, human-like content rules
-> **Global reference:** `strategy/_growth-algorithm.md` — universal X algorithm intelligence
+> **Global reference:** `strategy/_core-principles.md` — honesty and voice rules
+> **Global reference:** `strategy/_growth-algorithm.md` — shared growth guide
 > **This file:** Wireframr brand identity, voice, content pillars, product positioning
 
 ---

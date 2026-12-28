@@ -1,7 +1,7 @@
 # Wireframr.io — Active Strategy
 
-> **Global reference:** `strategy/_core-principles.md` — anti-AI detection, human-like content rules
-> **Global reference:** `strategy/_growth-algorithm.md` — universal X algorithm intelligence
+> **Global reference:** `strategy/_core-principles.md` — honesty and voice rules
+> **Global reference:** `strategy/_growth-algorithm.md` — shared growth guide
 > **This directory:** Wireframr product brand voice, multi-channel waitlist growth, daily algorithm
 
 ## Goal

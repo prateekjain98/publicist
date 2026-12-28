@@ -1,5 +1,7 @@
 # Aggressive Follower Growth Strategy v2 — @chigup36
 
+> **Note, 28 Dec 2026:** written before the repo rebuild. Where this file sets follow, unfollow, like or reply quotas, or assumes automated posting, `strategy/_platform-rules.md` and `strategy/_core-principles.md` take priority. The account owner does all posting and engagement.
+
 > **Created:** Mar 2, 2026
 > **Baseline:** 383 followers, 785 following (after 15 days of warm-up)
 > **Problem:** +11 followers in 15 days = 0.7/day. Unacceptable.

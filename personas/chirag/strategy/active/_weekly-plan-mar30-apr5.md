@@ -1,5 +1,7 @@
 # Weekly Plan — Mar 30 to Apr 5, 2026
 
+> **Note, 28 Dec 2026:** written before the repo rebuild. Where this file sets follow, unfollow, like or reply quotas, or assumes automated posting, `strategy/_platform-rules.md` and `strategy/_core-principles.md` take priority. The account owner does all posting and engagement.
+
 > **Week Goal:** Execute learnings from Mar 24-26 sessions. Launch threads, add QTs, fix follow ratio.
 > **Current:** ~423 followers, ~945 following (2.2:1 ratio — needs fixing)
 > **Follower target:** 423 → 493+ (aim for +10/day average)

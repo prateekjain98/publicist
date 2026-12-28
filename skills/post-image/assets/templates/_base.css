@@ -1,0 +1,32 @@
+/* Shared look for every template. Colours and fonts come from the brand kit
+   (render.py --brand …); the values here are only fallbacks. */
+:root {
+  --bg: #0E1116; --surface: #171B22; --text: #F2F4F7; --muted: #A6AEBB;
+  --accent: #5FC9A8; --on-accent: #08130F;
+  --font-heading: "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Helvetica Neue", Arial, sans-serif;
+  --name: ""; --handle: "";
+  --w: 1080px; --h: 1350px;
+  --pad: 80px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+body { display: flex; flex-direction: column; }
+.frame, .slide {
+  width: var(--w); height: var(--h); padding: var(--pad);
+  display: flex; flex-direction: column; background: var(--bg); overflow: hidden;
+}
+h1, h2, .big { font-family: var(--font-heading); letter-spacing: -0.02em; line-height: 1.08; }
+h1 { font-size: 84px; font-weight: 700; }
+h2 { font-size: 60px; font-weight: 700; }
+p, li { font-size: 34px; line-height: 1.4; }
+.kicker { font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.muted { color: var(--muted); }
+.accent { color: var(--accent); }
+.grow { flex: 1; }
+.rule { width: 96px; height: 6px; background: var(--accent); border-radius: 3px; margin: 36px 0; }
+.card { background: var(--surface); border-radius: 24px; padding: 40px; }
+.foot { display: flex; justify-content: space-between; align-items: flex-end; font-size: 26px; color: var(--muted); gap: 32px; }
+.foot .who::before { content: var(--name); color: var(--text); font-weight: 600; margin-right: 14px; }
+.foot .who::after { content: var(--handle); }
+.source { font-size: 24px; color: var(--muted); max-width: 70%; }
