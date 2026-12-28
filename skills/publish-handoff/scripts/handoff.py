@@ -28,6 +28,7 @@ persona: {persona}
 platform: {platform}
 date: {date}
 claim_check:
+publish_by:
 route: manual
 ai_label: no
 ---
@@ -67,7 +68,7 @@ def parse(path):
 def media_rows(table):
     rows = []
     for line in table.splitlines():
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        cells = [c.strip().strip("`").strip() for c in line.strip().strip("|").split("|")]
         if len(cells) >= 3 and cells[0] and cells[0].lower() != "file" and not set(cells[0]) <= {"-", ":"}:
             rows.append(cells[:3])
     return rows
@@ -87,6 +88,12 @@ def check(folder):
         problems.append(f"unknown platform '{platform}'; use one of: {', '.join(PLATFORMS)}")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", meta.get("claim_check", "")):
         problems.append("claim_check must hold the date the claim-check skill passed this draft")
+    publish_by = meta.get("publish_by", "")
+    if publish_by:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", publish_by):
+            problems.append("publish_by must be a date like 2026-12-31")
+        elif publish_by < datetime.date.today().isoformat():
+            problems.append(f"the claim check expired on {publish_by}; the text needs a new check")
     route = meta.get("route", "")
     if route and route != "manual" and not route.startswith("draft:"):
         problems.append("route must be 'manual' or 'draft:<tool>' (for example draft:buffer)")
@@ -136,6 +143,8 @@ def check(folder):
     how = "post it by hand in the app" if route == "manual" else f"review the draft in {route[6:]} and publish it there"
     print(f"Ready. {meta['persona']} on {platform}: {len(text.split())} words, "
           f"{len(media_rows(sec.get('media', '')))} media file(s). The owner should {how}.")
+    if publish_by:
+        print(f"Publish by {publish_by}; after that the claim check no longer holds.")
     if meta.get("ai_label") == "yes":
         print("Remind the owner to switch on the platform's AI label when posting.")
     return 0
