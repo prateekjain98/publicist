@@ -1,26 +1,43 @@
 # Publicist
 
-Your AI publicist, as agent skills. It interviews you, drafts in your words, checks every claim, designs the images, cuts the video and measures what worked, on every major platform. You publish.
+**Your AI social media manager.** Tell it what happened at work this week. It turns that into posts, carousels, charts and short videos for every platform, in your own voice. Then it tracks what worked and gets better every week.
 
-Works with Claude Code and other agents that read the [Agent Skills](https://agentskills.io) format.
+You stay in control. Nothing goes live until you hit post.
 
-## How it works
+## What it does for you
 
-```
-facts + brand kit + learnings -> draft -> images and video -> hand-over packet -> you publish -> results after 7 days -> learnings
-```
+| You want to | Publicist |
+|---|---|
+| Post regularly without it eating your week | Asks you a few questions and writes the week's posts from your answers |
+| Sound like yourself, not like AI | Builds every post from your own sentences and flags anything that reads as filler |
+| Never be caught with a wrong number | Checks each claim against your facts before you see the draft |
+| Look professional | Designs stat cards, infographics, charts and carousels in your brand colours |
+| Do video without an editor | Cuts your recording into a captioned vertical clip |
+| Be on every platform | Adapts one idea for LinkedIn, X, Instagram, YouTube, Threads, newsletters and ten more |
+| Know what is working | Records results a week after each post and uses them to plan the next ones |
+| Decide what to be known for | Runs a fair test between topics using real posts |
 
-Every draft reads `learnings.md`, and every published post feeds it. That loop is the point of the repo.
+## How a week looks
 
-## What this repo does not do
+1. **You talk.** "We shipped the new inbox on Tuesday and one thing surprised us."
+2. **It writes, checks and designs.** A LinkedIn post, a carousel, an X thread and a short clip, each made for its platform.
+3. **You review and hit post.** Paste it in, or approve the draft in your scheduler.
+4. **It learns.** A week later it asks for the numbers and adjusts what it writes next.
 
-It does not post, reply, like, follow or message for you, and it does not automate any social platform in a browser. X and LinkedIn prohibit that in writing, whatever tool is used. If you connect a scheduler such as Buffer or Typefully, it can leave a draft there for you to review, and nothing more. It never hides that AI helped, and it renders words and numbers from HTML and SVG instead of asking an image model to draw them. See `strategy/_platform-rules.md`.
+## Why you can trust it with your name
 
-Earlier versions of this repo did the opposite. Those files are in git history only.
+- **It never posts, likes, follows or messages for you.** X and LinkedIn ban accounts for that. Publicist prepares; you publish.
+- **It never invents a story or a number about you.**
+- **It never hides that AI helped**, and it tells you when an image needs an AI label.
+- **Text and numbers on images are always exact**, because they are laid out as a page and photographed, not drawn by an image model.
+
+The rules behind this are in `strategy/_platform-rules.md`. Earlier versions of this repo automated posting; those files are in git history only.
+
+Works with Claude Code and other agents that read the [Agent Skills](https://agentskills.io) format. Open source, and it needs no paid API.
 
 ## Start
 
-Requirements: an agent that supports skills, Python 3.9+, Chrome or Chromium for images, and FFmpeg for video. No paid API is needed.
+You need an agent that supports skills, Python 3.9+, Chrome or Chromium for images, and FFmpeg for video.
 
 ```bash
 cp -r personas/_template personas/yourname
