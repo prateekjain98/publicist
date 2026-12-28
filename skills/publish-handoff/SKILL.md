@@ -23,7 +23,7 @@ A scheduler's connector can usually publish as well as draft. The tool will not 
    ```
    It writes `personas/<persona>/content/<date>-<slug>/post.md`. Put the media files in the same folder.
 2. **Fill `post.md`:** the final text exactly as it should appear; one table row per media file with alt text and origin (`own`, `rendered`, `stock`, `generated`, `generated-realistic`); notes for a first comment, link or stock credit.
-3. **Run `claim-check`** on the text and every number on the media. Write the date it passed into `claim_check`.
+3. **Run `claim-check`** on the text and every number on the media. Write the date it passed into `claim_check`. If the check passes only until a date (for example the text says "last month"), put that date in `publish_by`.
 4. **Run `media-disclosure`** if any file is generated. Set `ai_label`.
 5. **Pick the route** from `skills/publish-handoff/references/routes.md` and set `route` to `manual` or `draft:<tool>`.
 6. **Check the packet:**

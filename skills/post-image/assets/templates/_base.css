@@ -27,6 +27,7 @@ p, li { font-size: 34px; line-height: 1.4; }
 .rule { width: 96px; height: 6px; background: var(--accent); border-radius: 3px; margin: 36px 0; }
 .card { background: var(--surface); border-radius: 24px; padding: 40px; }
 .foot { display: flex; justify-content: space-between; align-items: flex-end; font-size: 26px; color: var(--muted); gap: 32px; }
+.foot .who { white-space: nowrap; flex-shrink: 0; }
 .foot .who::before { content: var(--name); color: var(--text); font-weight: 600; margin-right: 14px; }
 .foot .who::after { content: var(--handle); }
-.source { font-size: 24px; color: var(--muted); max-width: 70%; }
+.source { font-size: 26px; color: var(--muted); max-width: 70%; }

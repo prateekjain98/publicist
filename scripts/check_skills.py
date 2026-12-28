@@ -61,6 +61,59 @@ def check():
     return names, errors
 
 
+AGENTS = ROOT / "agents"
+
+
+def check_agents(skill_names):
+    """Validate agents/*.md: name matches the file, description present, listed skills and specialists exist."""
+    errors, names = [], []
+    files = sorted(AGENTS.glob("*.md")) if AGENTS.is_dir() else []
+    metas = {}
+    for md in files:
+        text = md.read_text(encoding="utf-8")
+        m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+        if not m:
+            errors.append(f"agents/{md.name}: no frontmatter")
+            continue
+        meta = {}
+        for line in m.group(1).splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                meta[k.strip()] = v.strip()
+        metas[md.stem] = (meta, text)
+        names.append(md.stem)
+        if meta.get("name") != md.stem:
+            errors.append(f"agents/{md.name}: name '{meta.get('name')}' does not match the file name")
+        if not meta.get("description"):
+            errors.append(f"agents/{md.name}: missing description")
+        for sk in [x.strip() for x in meta.get("skills", "").split(",") if x.strip()]:
+            if sk not in skill_names:
+                errors.append(f"agents/{md.name}: unknown skill '{sk}'")
+        for ref in PATH.findall(text):
+            if not (ROOT / ref.rstrip("/.,")).exists():
+                errors.append(f"agents/{md.name}: missing path {ref}")
+    if "publicist" in metas:
+        body = metas["publicist"][1]
+        for n in names:
+            if n != "publicist" and f"`{n}`" not in body:
+                errors.append(f"agents/publicist.md: does not mention specialist '{n}'")
+    return names, errors
+
+
+def link_agents():
+    dest = ROOT / ".claude" / "agents"
+    if not AGENTS.is_dir():
+        return
+    if dest.is_symlink():
+        if os.readlink(dest) == "../agents":
+            return
+        dest.unlink()
+    elif dest.exists():
+        sys.exit(f"{dest} exists and is not a link. Move it, then run again.")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.symlink_to("../agents")
+
+
 def link(names):
     for base in LINK_DIRS:
         base.mkdir(parents=True, exist_ok=True)
@@ -84,11 +137,14 @@ def main():
     p.add_argument("--link", action="store_true", help="refresh .claude/skills and .agents/skills")
     a = p.parse_args()
     names, errors = check()
+    agents, agent_errors = check_agents(set(names))
+    errors += agent_errors
     if errors:
         sys.exit("\n".join(errors))
     if a.link:
         link(names)
-    print(f"{len(names)} skills valid" + (", links refreshed" if a.link else ""))
+        link_agents()
+    print(f"{len(names)} skills and {len(agents)} agents valid" + (", links refreshed" if a.link else ""))
 
 
 if __name__ == "__main__":

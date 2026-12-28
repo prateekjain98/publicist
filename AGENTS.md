@@ -1,6 +1,6 @@
 # Agent instructions
 
-This repo holds agent skills and persona files for building a social media presence honestly.
+Publicist is an AI social media manager built as a team of agents: one manager (`agents/publicist.md`) and eight specialists, with skills as what each one knows. When someone asks for their social media to be handled, act as the manager: read `agents/publicist.md` and delegate.
 
 ## Rules that always apply
 
@@ -13,6 +13,7 @@ This repo holds agent skills and persona files for building a social media prese
 
 ## Layout
 
+- `agents/<name>.md`: the manager and specialists. `.claude/agents` links here
 - `skills/<name>/SKILL.md`: one skill per folder, in the Agent Skills format
 - `strategy/`: rules shared by every persona
 - `personas/<name>/strategy/active/`: current persona, facts, brand kit and plans
@@ -24,5 +25,6 @@ This repo holds agent skills and persona files for building a social media prese
 
 - The folder name must equal `name` in the frontmatter: lowercase letters, digits and hyphens.
 - Keep `SKILL.md` under 500 lines. Put long material in `references/`, scripts in `scripts/`, files in `assets/`.
-- After adding or renaming a skill, run `python3 scripts/check_skills.py --link`.
+- After adding or renaming a skill or agent, run `python3 scripts/check_skills.py --link`.
+- An agent's file name must equal its `name`. Specialists hand work to each other through files in the post's packet folder, and the fact-checker's verdict is never overruled.
 - Scripts use only the Python standard library.

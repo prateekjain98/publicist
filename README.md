@@ -17,6 +17,24 @@ You stay in control. Nothing goes live until you hit post.
 | Know what is working | Records results a week after each post and uses them to plan the next ones |
 | Decide what to be known for | Runs a fair test between topics using real posts |
 
+## The team
+
+You talk to one manager. It runs eight specialists and brings you finished work.
+
+| Agent | Job |
+|---|---|
+| **Publicist** (manager) | Talks to you, interviews you, decides who does what, shows you the result |
+| Strategist | What to post about, where and when, based on your results |
+| Writer | Builds each post from your own sentences |
+| Fact-checker | Checks every claim and can block a draft. Nobody on the team can overrule it |
+| Designer | Stat cards, infographics, charts and carousels in your brand |
+| Video editor | Cuts your recording into captioned clips |
+| Platform adapter | A native version for each platform |
+| Publisher | Packages each post for you to publish, or leaves a draft in your scheduler |
+| Analyst | Records what you published, reads the results, updates what the team has learned |
+
+Each specialist has its own instructions and its own limits in `agents/`, and they pass work to each other through one folder per post. The skills in `skills/` are what the specialists know.
+
 ## How a week looks
 
 1. **You talk.** "We shipped the new inbox on Tuesday and one thing surprised us."
@@ -37,27 +55,28 @@ Works with Claude Code and other agents that read the [Agent Skills](https://age
 
 ## Start
 
-You need an agent that supports skills, Python 3.9+, Chrome or Chromium for images, and FFmpeg for video.
+You need Claude Code (or another agent that reads this format), Python 3.9+, Chrome or Chromium for images, and FFmpeg for video.
 
 ```bash
-cp -r personas/_template personas/yourname
+git clone https://github.com/prateekjain98/publicist && cd publicist
 ```
 
-Fill in `personas/yourname/strategy/active/facts.md` and `_persona.md`. Then ask your agent, for example:
+Then open the folder in Claude Code and say what you want, or type `/publicist`:
 
-- "Set up my brand kit"
-- "Make a stat card for this post" or "Turn this into a LinkedIn carousel"
-- "Cut this recording into a 40-second vertical clip with captions"
-- "Package this for Instagram and Threads"
-- "Draft a LinkedIn post for yourname about last week's outage"
-- "I posted it, here's the link and final text"
-- "Here are the numbers for last week's posts. What's working?"
-- "Set up a test between these three topics"
+- "Set me up" (it asks for your facts, voice and brand colours)
+- "Here's my week: we shipped the new inbox and one thing surprised us"
+- "Turn that into posts for LinkedIn, X and Instagram"
+- "Cut this recording into a 40-second clip with captions"
+- "I posted it, here's the link" and later "here are the numbers"
+- "What should I post next week?"
+
+For a session that is only the manager, run `claude --agent publicist` in the folder. Plugin install files are in `.claude-plugin/`; they have not been validated yet, so cloning is the supported route.
 
 ## Skills
 
 | Group | Skills |
 |---|---|
+| Entry point | `publicist` |
 | Core loop | `create-post`, `claim-check`, `feedback-loop`, `topic-test`, `outreach-prep` |
 | Images and video | `brand-kit`, `post-image`, `infographic`, `chart`, `carousel`, `video-edit`, `video-generate`, `media-disclosure` |
 | Publishing | `publish-handoff` |
@@ -72,18 +91,19 @@ Details are in `skills/README.md`.
 ## Layout
 
 ```
-skills/<name>/SKILL.md      one skill per folder
+agents/<name>.md            the manager and eight specialists
+skills/<name>/SKILL.md      what the specialists know, one skill per folder
 strategy/                   rules shared by every persona
 personas/_template/         copy this to start
 personas/<name>/
-  strategy/active/          persona, facts, plans
+  strategy/active/          persona, facts, brand kit, plans
   feedback/                 posts.csv, posts/, learnings.md
-  content/                  drafts and images
-scripts/check_skills.py     validate skills and refresh agent links
+  content/<date>-<slug>/    one packet per post: brief, draft, check, media
+scripts/check_skills.py     validate skills and agents, refresh links
 AGENTS.md                   instructions agents read first
 ```
 
-`.claude/skills/` and `.agents/skills/` hold links to `skills/` so agents find them. After adding a skill:
+`.claude/skills/`, `.claude/agents` and `.agents/skills/` hold links so agents find them. After adding a skill or agent:
 
 ```bash
 python3 scripts/check_skills.py --link
