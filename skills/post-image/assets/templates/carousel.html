@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Each <section class="slide"> is one slide. Keep slides as direct children of <body>
+     and use no other <section> elements, so render.py --slides can pick them by position. -->
+<html lang="en"><head><meta charset="utf-8"><title>Carousel</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .n { font-size: 26px; color: var(--muted); }
+  .slide h2 { margin-top: 24px; }
+  .slide p.body { margin-top: 32px; max-width: 22em; }
+  .slide.cover h1 { font-size: 96px; }
+  .slide.end { background: var(--accent); color: var(--on-accent); }
+  .slide.end .muted, .slide.end .n, .slide.end .foot, .slide.end .foot .who::before { color: var(--on-accent); }
+</style></head>
+<body>
+<section class="slide cover">
+  <p class="kicker">Topic label</p>
+  <div class="grow"></div>
+  <h1>The promise of the carousel in under ten words</h1>
+  <div class="rule"></div>
+  <div class="foot"><p class="n">1 / 4</p><p class="who"></p></div>
+</section>
+<section class="slide">
+  <p class="kicker">First point</p>
+  <h2>One idea per slide</h2>
+  <p class="body">Two or three short sentences in the person's own words. If it needs more, it is two slides.</p>
+  <div class="grow"></div>
+  <div class="foot"><p class="n">2 / 4</p><p class="who"></p></div>
+</section>
+<section class="slide">
+  <p class="kicker">Second point</p>
+  <h2>A number carries its source</h2>
+  <p class="body">Put the source on the slide where the number appears, not only at the end.</p>
+  <div class="grow"></div>
+  <div class="foot"><p class="source">Source: name, year</p><p class="n">3 / 4</p></div>
+</section>
+<section class="slide end">
+  <div class="grow"></div>
+  <h2>The one thing to remember</h2>
+  <p class="body">A plain closing line. No request to like or follow.</p>
+  <div class="grow"></div>
+  <div class="foot"><p class="n">4 / 4</p><p class="who"></p></div>
+</section>
+</body></html>

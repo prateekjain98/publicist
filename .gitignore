@@ -22,11 +22,9 @@ sessions/
 .env.*
 !.env.example
 
-# Browser profiles (CloakBrowser)
-cloakbrowser-*/
-.cloakbrowser/
-chrome-*/
-browser-profiles/
+# Private notes
+personas/*/strategy/active/people.md
+personas/*/private/
 
 # Logs
 *.log

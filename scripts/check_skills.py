@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Validate every skill and, with --link, refresh the links agents use to find them."""
+import argparse
+import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILLS = ROOT / "skills"
+LINK_DIRS = [ROOT / ".claude" / "skills", ROOT / ".agents" / "skills"]
+NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+PATH = re.compile(r"`((?:skills|strategy|personas/_template|scripts)/[^`\s<>*\[]+)`")
+
+
+def frontmatter(text):
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if not m:
+        return None
+    out = {}
+    for line in m.group(1).splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1)
+            v = v.strip()
+            if len(v) > 1 and v[0] == v[-1] == '"':
+                v = v[1:-1].replace('\\"', '"')
+            out[k.strip()] = v
+    return out
+
+
+def check():
+    errors, names = [], []
+    for d in sorted(p for p in SKILLS.iterdir() if p.is_dir()):
+        f = d / "SKILL.md"
+        if not f.is_file():
+            errors.append(f"{d.name}: no SKILL.md")
+            continue
+        text = f.read_text(encoding="utf-8")
+        fm = frontmatter(text)
+        if fm is None:
+            errors.append(f"{d.name}: no frontmatter")
+            continue
+        name, desc = fm.get("name", ""), fm.get("description", "")
+        if name != d.name:
+            errors.append(f"{d.name}: name '{name}' does not match the folder")
+        if not NAME.fullmatch(name) or len(name) > 64:
+            errors.append(f"{d.name}: invalid name")
+        if not 1 <= len(desc) <= 1024:
+            errors.append(f"{d.name}: description must be 1-1024 characters")
+        if text.count("\n") > 500:
+            errors.append(f"{d.name}: SKILL.md is over 500 lines")
+        for md in d.rglob("*.md"):
+            for ref in PATH.findall(md.read_text(encoding="utf-8")):
+                if not (ROOT / ref.rstrip("/.,")).exists():
+                    errors.append(f"{md.relative_to(ROOT)}: missing path {ref}")
+        names.append(d.name)
+    for md in list(ROOT.glob("*.md")) + list((ROOT / "strategy").glob("*.md")):
+        for ref in PATH.findall(md.read_text(encoding="utf-8")):
+            if not (ROOT / ref.rstrip("/.,")).exists():
+                errors.append(f"{md.relative_to(ROOT)}: missing path {ref}")
+    return names, errors
+
+
+def link(names):
+    for base in LINK_DIRS:
+        base.mkdir(parents=True, exist_ok=True)
+        for old in base.iterdir():
+            if old.is_symlink() and old.name not in names:
+                old.unlink()
+        for n in names:
+            dest = base / n
+            target = os.path.relpath(SKILLS / n, base)
+            if dest.is_symlink():
+                if os.readlink(dest) == target:
+                    continue
+                dest.unlink()
+            elif dest.exists():
+                sys.exit(f"{dest} exists and is not a link. Move it, then run again.")
+            dest.symlink_to(target)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--link", action="store_true", help="refresh .claude/skills and .agents/skills")
+    a = p.parse_args()
+    names, errors = check()
+    if errors:
+        sys.exit("\n".join(errors))
+    if a.link:
+        link(names)
+    print(f"{len(names)} skills valid" + (", links refreshed" if a.link else ""))
+
+
+if __name__ == "__main__":
+    main()

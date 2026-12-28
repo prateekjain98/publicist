@@ -1,77 +1,64 @@
-# Skills — Reusable Tools & Templates
+# Skills
 
-Generic skill templates invoked during sessions. For persona-specific strategy, see `../personas/[name]/strategy/`.
+Each folder is one skill in the Agent Skills format: `SKILL.md` with `name` and `description`, plus optional `scripts/`, `references/` and `assets/`. Agents load a skill when a request matches its description, or when you name it.
 
-**All skills reference `../strategy/_core-principles.md` for human-authenticity rules.**
+All skills follow `strategy/_core-principles.md` and `strategy/_platform-rules.md`.
 
----
+## Core loop
 
-## Platforms (`platforms/`)
+| Skill | Use it to |
+|---|---|
+| `create-post` | Draft a post in a persona's voice, with an optional rendered image |
+| `claim-check` | Check a draft's claims against the facts file |
+| `feedback-loop` | Record posts, collect results, review, update learnings |
+| `topic-test` | Compare candidate topics with real posts |
+| `outreach-prep` | Build a short list of people and draft personal notes |
 
-| Skill | Command | Description |
-|-------|---------|-------------|
-| X (Twitter) | `/x` | X algorithm, engagement, growth |
-| LinkedIn | `/linkedin` | LinkedIn content, automation (contenteditable workarounds) |
-| Reddit | `/reddit` | Reddit engagement, shadow DOM automation |
-| Instagram | `/instagram` | Instagram multi-format content |
-| TikTok | `/tiktok` | TikTok algorithm, FYP reach |
-| YouTube Shorts | `/youtube-shorts` | YouTube Shorts growth |
-| Threads | `/threads` | Threads conversational content |
+## Images and video
 
-## Content Creation (`content/`)
+| Skill | Use it to |
+|---|---|
+| `brand-kit` | Set colours, fonts, logo rules and AI-media rules once per persona, with a contrast check |
+| `post-image` | Render a stat card, quote card or thumbnail from HTML at the platform's size |
+| `infographic` | Build an infographic from sourced numbers |
+| `chart` | Draw an exact bar or line chart from a CSV |
+| `carousel` | Write slides, then render PNGs or a LinkedIn PDF |
+| `video-edit` | Cut the owner's footage by transcript, reframe and caption it |
+| `video-generate` | Storyboard and cost a generated or motion-graphics video before any paid call |
+| `media-disclosure` | Decide which AI label the owner must switch on |
 
-| Skill | Command | Description |
-|-------|---------|-------------|
-| Hook Generator | `/hooks` | Scroll-stopping hooks |
-| Thread Writer | `/thread` | Viral threads for X/LinkedIn |
-| **Create Post** | **`/create-post`** | **Full workflow: topic → write post → image → publish** |
-| Caption Generator | `/caption` | Platform-optimized captions (generic, non-persona) |
-| Carousel Creator | `/carousel` | Educational carousel posts |
-| Video Script | `/video-script` | Short-form video scripts |
-| Ad Copy | `/ad-copy` | Paid social ad copy |
-| Image Sourcing | `/image-sourcing` | Pillow generation, Unsplash/Pexels, og:image |
-| Design System | — | Color palette, typography, spacing for 1080x1080 dark-mode infographics |
-| LinkedIn Templates | — | 10 proven viral templates (`templates/linkedin/`) + index with engagement data |
+## Publishing
 
-## Analysis & Strategy (`analysis/`)
+`publish-handoff` builds a packet per post and checks it. The owner publishes by hand, or reviews a draft in a scheduler they connected.
 
-| Skill | Command | Description |
-|-------|---------|-------------|
-| Content Pillars | `/content-pillars` | Core content themes |
-| Content Calendar | `/content-calendar` | Strategic content calendars |
-| Competitor Analysis | `/competitor-analysis` | Competitor social presence |
-| Trend Analysis | `/trend-analysis` | Current social trends |
-| Strategy Audit | `/strategy-audit` | Comprehensive strategy audit |
-| KPI Framework | `/kpi-framework` | Goal-aligned KPIs |
-| Social Report | `/social-report` | Performance reports |
-| Hashtag Strategy | `/hashtag-strategy` | Platform-specific hashtags |
-| Brand Voice | `/brand-voice` | Brand voice guidelines |
-| Bio Optimizer | `/bio-optimizer` | Profile bio optimization |
+## Platforms
 
-## Engagement (`engagement/`)
+`x`, `linkedin`, `instagram`, `facebook`, `threads`, `tiktok`, `youtube`, `youtube-shorts`, `reddit`, `pinterest`, `bluesky`, `mastodon`, `newsletter`, `medium`, `google-business-profile`, `broadcast-channels`
 
-| Skill | Command | Description |
-|-------|---------|-------------|
-| Response Generator | `/response` | Comment/DM responses |
-| Community Guidelines | `/community-guidelines` | Channel guidelines |
-| Crisis Response | `/crisis-response` | Crisis situations |
-| Influencer Brief | `/influencer-brief` | Creator campaign briefs |
-| Content Repurposing | `/repurpose` | Cross-format content |
+What was verified on each platform's own page, and what was not, is in `publish-handoff/references/routes.md`. Character limits and hashtag guidance were not verified for any platform.
 
-## Automation (`automation/`)
+## Writing
 
-| Skill | Command | Description |
-|-------|---------|-------------|
-| Agent Browser | `/agent-browser` | CloakBrowser stealth browser automation via agent-browser |
-| Growth Agent | `/growth-agent` | Autonomous follower growth |
-| **Grow Followers** | **`/grow-followers`** | **Executable growth session: research → engage → track** |
-| Agents Framework | — | Goal-based agent architecture |
+`hooks`, `thread`, `caption`, `video-script`, `ad-copy`, `repurpose`, `response`
 
----
+## Planning and reporting
 
-## Setup: Credentials
+`content-pillars`, `content-calendar`, `brand-voice`, `bio-optimizer`, `hashtag-strategy`, `trend-analysis`, `competitor-analysis`, `kpi-framework`, `social-report`, `strategy-audit`
 
-```bash
-cp .credentials.example.md .credentials.md
-# Edit with your accounts — NEVER commit this file
-```
+## Community
+
+`community-guidelines`, `crisis-response`, `influencer-brief`
+
+## Scripts
+
+| Script | Purpose |
+|---|---|
+| `feedback-loop/scripts/review.py` | Lists posts awaiting results and compares results by topic and format |
+| `brand-kit/scripts/kit.py` | Validates a brand kit and measures colour contrast |
+| `post-image/scripts/render.py` | Renders HTML or SVG to PNG, per-slide PNGs or PDF with local Chrome |
+| `post-image/scripts/check_media.py` | Checks an image or video against a platform's limits |
+| `chart/scripts/svg_chart.py` | Draws bar and line charts from CSV |
+| `video-edit/scripts/video_cut.py` | Cuts and reframes video from an edit list with FFmpeg |
+| `video-edit/scripts/captions.py` | Makes SRT captions that follow the cut |
+| `publish-handoff/scripts/handoff.py` | Creates and checks a hand-over packet |
+| `../scripts/check_skills.py` | Validates all skills and refreshes agent links |

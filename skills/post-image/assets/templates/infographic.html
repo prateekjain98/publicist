@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Infographic</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  h1 { font-size: 72px; margin-top: 20px; }
+  .rows { display: flex; flex-direction: column; gap: 22px; margin-top: 44px; }
+  .row { display: grid; grid-template-columns: 210px 1fr; gap: 32px; align-items: center; }
+  .row p.num { font-family: var(--font-heading); font-size: 76px; font-weight: 800; color: var(--accent); line-height: 1; }
+  .row h3 { font-size: 34px; font-weight: 700; margin-bottom: 6px; }
+  .row p { font-size: 28px; color: var(--muted); line-height: 1.35; }
+  .card { padding: 30px 36px; }
+</style></head>
+<body><main class="frame">
+  <p class="kicker">Topic label</p>
+  <h1>The one finding, stated as a sentence</h1>
+  <div class="rows">
+    <div class="card row"><p class="num">49%</p><div><h3>What this number is</h3><p>One line of context. Source name, year.</p></div></div>
+    <div class="card row"><p class="num">3×</p><div><h3>What this number is</h3><p>One line of context. Source name, year.</p></div></div>
+    <div class="card row"><p class="num">12</p><div><h3>What this number is</h3><p>One line of context. Source name, year.</p></div></div>
+    <div class="card row"><p class="num">$0.02</p><div><h3>What this number is</h3><p>One line of context. Source name, year.</p></div></div>
+  </div>
+  <div class="grow"></div>
+  <div class="foot">
+    <p class="source">Sources: listed in the post</p>
+    <p class="who"></p>
+  </div>
+</main></body></html>

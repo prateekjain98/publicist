@@ -1,7 +1,7 @@
 # Suprdash Outreach Persona — Active Strategy
 
-> **Global reference:** `strategy/_core-principles.md` — anti-AI detection, human-like content rules
-> **Global reference:** `strategy/_growth-algorithm.md` — universal X algorithm intelligence, reply decision tree, content review gate
+> **Global reference:** `strategy/_core-principles.md` — honesty and voice rules
+> **Global reference:** `strategy/_growth-algorithm.md` — shared growth guide
 > **This directory:** Suprdash-specific outreach identity, lead-finding, daily algorithm, and templates
 
 ## Goal

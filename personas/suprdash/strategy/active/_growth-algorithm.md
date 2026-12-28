@@ -1,7 +1,9 @@
 # Growth Algorithm — Suprdash Outreach
 
+> **Note, 28 Dec 2026:** written before the repo rebuild. Where this file sets follow, unfollow, like or reply quotas, or assumes automated posting, `strategy/_platform-rules.md` and `strategy/_core-principles.md` take priority. The account owner does all posting and engagement.
+
 > **Active from:** Mar 3, 2026
-> **Global reference:** `strategy/_growth-algorithm.md` — universal X algorithm intelligence, reply decision tree, content review gate
+> **Global reference:** `strategy/_growth-algorithm.md` — shared growth guide
 > **Reference:** `_persona.md` for identity, voice, qualification criteria
 > **This file:** Lead-finding queries, target accounts, daily algorithm, content calendar
 

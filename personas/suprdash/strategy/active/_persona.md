@@ -1,8 +1,8 @@
 # Persona: Prateek Jain (Suprdash Outreach)
 
 > **Active from:** Mar 3, 2026
-> **Global reference:** `strategy/_core-principles.md` — anti-AI detection, human-like content rules
-> **Global reference:** `strategy/_growth-algorithm.md` — universal X algorithm intelligence
+> **Global reference:** `strategy/_core-principles.md` — honesty and voice rules
+> **Global reference:** `strategy/_growth-algorithm.md` — shared growth guide
 > **This file:** Suprdash-specific identity, voice, qualification, and case studies
 
 ---

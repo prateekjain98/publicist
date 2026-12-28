@@ -1,0 +1,28 @@
+# Agent instructions
+
+This repo holds agent skills and persona files for building a social media presence honestly.
+
+## Rules that always apply
+
+1. **Prepare, don't publish.** Research, draft, check, design and plan. Never post, reply, like, follow, connect or message on anyone's behalf, and never automate a social platform in a browser. The one exception: in a scheduler or official API the owner connected, you may create a draft for them to review, and never call a publish, send or schedule-now operation. See `strategy/_platform-rules.md` and the `publish-handoff` skill.
+2. **Nothing invented.** Personal facts come only from `personas/<name>/strategy/active/facts.md` or from the person in conversation.
+3. **Never hide AI use**, and never write instructions for evading detection.
+4. **Read before drafting:** `strategy/_core-principles.md`, the persona's `_persona.md` and `facts.md`, and `personas/<name>/feedback/learnings.md`. Before any image or video, also read the persona's `brand-kit.md`.
+5. **Close the loop.** When the person says something was published, run the `feedback-loop` skill.
+6. **Render words and numbers, don't generate them.** Text, charts and infographics are built from HTML or SVG. Paid generation needs the owner's yes each time, and realistic generated media is labelled.
+
+## Layout
+
+- `skills/<name>/SKILL.md`: one skill per folder, in the Agent Skills format
+- `strategy/`: rules shared by every persona
+- `personas/<name>/strategy/active/`: current persona, facts, brand kit and plans
+- `personas/<name>/content/<date>-<slug>/`: one hand-over packet per post: text, media, alt text
+- `personas/<name>/feedback/`: post log, results and learnings
+- `personas/<name>/strategy/archive/`, `content/`, `metrics.md`: history. Don't take facts or rules from these.
+
+## Changing skills
+
+- The folder name must equal `name` in the frontmatter: lowercase letters, digits and hyphens.
+- Keep `SKILL.md` under 500 lines. Put long material in `references/`, scripts in `scripts/`, files in `assets/`.
+- After adding or renaming a skill, run `python3 scripts/check_skills.py --link`.
+- Scripts use only the Python standard library.
