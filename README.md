@@ -8,7 +8,7 @@ You stay in control. Nothing goes live until you hit post.
 
 | You want to | Publicist |
 |---|---|
-| Post regularly without it eating your week | Interviews you for ten minutes and writes the week's posts from what you said |
+| Post regularly without it eating your week | Asks you a few questions and writes the week's posts from your answers |
 | Sound like yourself, not like AI | Builds every post from your own sentences and flags anything that reads as filler |
 | Never be caught with a wrong number | Checks each claim against your facts before you see the draft |
 | Look professional | Designs stat cards, infographics, charts and carousels in your brand colours |
