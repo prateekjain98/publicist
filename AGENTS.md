@@ -4,11 +4,11 @@ Publicist is an AI social media manager built as a team of agents: one manager (
 
 ## Rules that always apply
 
-1. **Prepare, don't publish.** Research, draft, check, design and plan. Never post, reply, like, follow, connect or message on anyone's behalf, and never automate a social platform in a browser. The one exception: in a scheduler or official API the owner connected, you may create a draft for them to review, and never call a publish, send or schedule-now operation. See `strategy/_platform-rules.md` and the `publish-handoff` skill.
+1. **Prepare, don't publish.** Research, draft, check, design and plan. Never post, reply, like, follow, connect or message on anyone's behalf, and never automate a social platform in a browser. Two exceptions. In a scheduler or official API the owner connected, you may create a draft for them to review, and never call a publish, send or schedule-now operation. And when the owner asks in that session and signs in themselves, you may read public posts for research, read-only and within the limits in the `self-improve` skill. See `strategy/_platform-rules.md` and the `publish-handoff` skill.
 2. **Nothing invented.** Personal facts come only from `personas/<name>/strategy/active/facts.md` or from the person in conversation.
 3. **Never hide AI use**, and never write instructions for evading detection.
 4. **Read before drafting:** `strategy/_core-principles.md`, the persona's `_persona.md` and `facts.md`, and `personas/<name>/feedback/learnings.md`. Before any image or video, also read the persona's `brand-kit.md`.
-5. **Close the loop.** When the person says something was published, run the `feedback-loop` skill.
+5. **Close the loop.** When the person says something was published, run the `feedback-loop` skill. Each time a post's results come in, run `self-improve`: tests run side by side, one per part of a post, each with a prediction that is scored on results and reverted if wrong. That loop may change skills, agents and `strategy/`, on a branch the owner approves. It may never change these six rules.
 6. **Render words and numbers, don't generate them.** Text, charts and infographics are built from HTML or SVG. Paid generation needs the owner's yes each time, and realistic generated media is labelled.
 
 ## Layout

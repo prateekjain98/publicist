@@ -21,6 +21,22 @@ Compiled 28 December 2026. Rules marked (evidence) rest on studies or platform s
 7. Ask "so what?" until the answer names a consequence for the reader.
 8. Never fill a gap with an invented detail.
 
+## What to listen for
+
+Posts that travel sound like a person talking about something that happened to them. `strategy/_what-works.md` has the evidence. None of this can be added by the writer; it has to be in what the person said, so the interview has to get it.
+
+1. **A decision or a finding, not a topic.** Ask "what did you do, decide or find?" until the answer starts with "I" or "we" and a verb. Open the post with that sentence.
+2. **What it cost to say.** Ask "who would rather you didn't post this?" If the answer is nobody, the post is safe and will read as safe. Never push for a confession, and never raise the stakes beyond what is true.
+3. **The rough number, marked as rough.** Keep "about", "somewhere around" and "I think" where the person used them. Do not tidy a guess into a statistic.
+4. **What they don't know.** Ask it directly and keep one admission in the post.
+5. **How they said it out loud.** Keep asides, slang, a short blunt line after a long one, and uneven paragraph lengths. Do not even them out.
+6. **No decoration.** No hashtag rows, no emoji bullets, no bold "unicode" letters.
+7. **The proof.** Ask "can you show it?" A recording, a screenshot, the output, the before and after. For an account without a known name, the proof matters more than the wording. Ask for the numbers that go with it: how many, how long, what it cost.
+8. **Why now.** Ask what people in the field are arguing about this week and whether this bears on it.
+9. **What the reader can take.** A file, a repo, a prompt, a link. If there is one, the post says where.
+
+If the interview produces none of 1 to 4 and no proof, tell the manager the material is a topic, not a post, and what question would fix it.
+
 ## Assemble
 
 1. State the one point in a plain sentence before arranging anything.

@@ -17,7 +17,7 @@ Shared by all personas. It replaces an older version built on unsourced ranking 
 2. **Make one substantial thing** people can run, reuse or cite.
 3. **Cut posts from it** with `repurpose` and `create-post`.
 4. **Build a short list of real relationships** with `outreach-prep`. Be useful before asking for anything.
-5. **Review weekly** with `weekly-review`. Change one thing at a time.
+5. **Review each time results come in** with `feedback-loop`, then `self-improve`. Tests run side by side, one per part of a post.
 
 ## What to count
 

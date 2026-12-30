@@ -11,6 +11,7 @@ All skills follow `strategy/_core-principles.md` and `strategy/_platform-rules.m
 | `create-post` | Draft a post in a persona's voice, with an optional rendered image |
 | `claim-check` | Check a draft's claims against the facts file |
 | `feedback-loop` | Record posts, collect results, review, update learnings |
+| `self-improve` | Change the team's own rules, skills and agents from results after every post, with tests side by side whose predictions are scored and reverted if wrong |
 | `topic-test` | Compare candidate topics with real posts |
 | `outreach-prep` | Build a short list of people and draft personal notes |
 
@@ -24,6 +25,7 @@ All skills follow `strategy/_core-principles.md` and `strategy/_platform-rules.m
 | `chart` | Draw an exact bar or line chart from a CSV |
 | `carousel` | Write slides, then render PNGs or a LinkedIn PDF |
 | `video-edit` | Cut the owner's footage by transcript, reframe and caption it |
+| `explainer-video` | Make a short animated explainer or demo video from HTML, with no footage and no paid tool |
 | `video-generate` | Storyboard and cost a generated or motion-graphics video before any paid call |
 | `media-disclosure` | Decide which AI label the owner must switch on |
 
@@ -54,6 +56,7 @@ What was verified on each platform's own page, and what was not, is in `publish-
 | Script | Purpose |
 |---|---|
 | `feedback-loop/scripts/review.py` | Lists posts awaiting results and compares results by topic and format |
+| `self-improve/scripts/improve.py` | Ledger of tests and predictions: lanes, running numbers against controls, what is due, score, hit rate |
 | `brand-kit/scripts/kit.py` | Validates a brand kit and measures colour contrast |
 | `post-image/scripts/render.py` | Renders HTML or SVG to PNG, per-slide PNGs or PDF with local Chrome |
 | `post-image/scripts/check_media.py` | Checks an image or video against a platform's limits |

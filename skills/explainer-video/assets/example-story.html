@@ -1,0 +1,135 @@
+<!doctype html><meta charset="utf-8"><meta name="duration" content="24">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1080px;overflow:hidden;background:#FFF6EA;color:#1d1a16;font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",-apple-system,"Helvetica Neue",Arial,sans-serif}
+.abs{position:absolute}
+.cap{left:0;right:0;top:880px;text-align:center;font-size:54px;font-weight:800;letter-spacing:-.5px;opacity:0}
+.cap small{display:block;font-size:34px;font-weight:600;color:#6d655b;margin-top:6px}
+.pill{padding:10px 26px;border-radius:999px;color:#fff;font-size:34px;font-weight:800;white-space:nowrap}
+.bubble{background:#fff;border-radius:36px;padding:30px 40px;font-size:46px;font-weight:700;box-shadow:0 10px 0 rgba(0,0,0,.08);opacity:0}
+.card{left:560px;top:250px;width:440px;height:570px;background:#fff;border-radius:34px;box-shadow:0 14px 0 rgba(0,0,0,.09);padding:36px;opacity:0}
+.bar{height:26px;border-radius:13px;background:#E3DDD3;margin-bottom:20px;width:0}
+.chip{display:inline-block;padding:6px 18px;border-radius:999px;background:#EEE8FF;color:#5a3fe0;font-size:26px;font-weight:800;margin-right:10px;opacity:0}
+.img{left:36px;right:36px;bottom:36px;height:190px;border-radius:22px;background:linear-gradient(135deg,#FFD36E,#FF7EB6);opacity:0;overflow:hidden}
+.back{left:560px;top:250px;width:440px;height:570px;border-radius:34px;opacity:0}
+.tab{font-size:30px;font-weight:800;color:#fff;padding:8px 22px;border-radius:16px;opacity:0}
+.btn{left:340px;top:700px;width:400px;height:120px;border-radius:60px;background:#1d1a16;color:#fff;font-size:60px;font-weight:800;text-align:center;line-height:120px;box-shadow:0 12px 0 rgba(0,0,0,.2);opacity:0}
+.end{left:0;right:0;text-align:center;opacity:0}
+</style>
+<body>
+<div id="root"></div>
+<script>
+const R=document.getElementById('root');
+const COL={manager:'#FF6B4A',strategist:'#7C5CFF',writer:'#2F9BFF',checker:'#19B37B',designer:'#FF4FA3',video:'#FFAE1F',adapter:'#00B5C2',publisher:'#B3743C',analyst:'#5566F2'};
+const ICON={
+ manager:'<path d="M-16 -8 L6 -18 L6 18 L-16 8 Z" fill="#fff"/><rect x="-24" y="-8" width="10" height="16" rx="3" fill="#fff"/><path d="M12 -10 Q22 0 12 10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>',
+ strategist:'<circle r="19" fill="none" stroke="#fff" stroke-width="5"/><path d="M0 -13 L6 0 L0 13 L-6 0 Z" fill="#fff"/>',
+ writer:'<path d="M-16 16 L-12 2 L8 -18 L18 -8 L-2 12 Z" fill="#fff"/>',
+ checker:'<circle cx="-4" cy="-4" r="13" fill="none" stroke="#fff" stroke-width="6"/><path d="M6 6 L18 18" stroke="#fff" stroke-width="7" stroke-linecap="round"/>',
+ designer:'<rect x="-18" y="-18" width="36" height="36" rx="8" fill="none" stroke="#fff" stroke-width="5"/><circle cx="-6" cy="-6" r="5" fill="#fff"/><path d="M-14 12 L-2 0 L6 8 L10 4 L14 12 Z" fill="#fff"/>',
+ video:'<path d="M-10 -16 L16 0 L-10 16 Z" fill="#fff"/>',
+ adapter:'<path d="M-18 0 H-4 M-4 0 L12 -14 M-4 0 L12 0 M-4 0 L12 14" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>',
+ publisher:'<rect x="-18" y="-12" width="36" height="28" rx="5" fill="#fff"/><path d="M-18 -12 L0 -22 L18 -12" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>',
+ analyst:'<rect x="-18" y="2" width="9" height="14" rx="2" fill="#fff"/><rect x="-4" y="-8" width="9" height="24" rx="2" fill="#fff"/><rect x="10" y="-18" width="9" height="34" rx="2" fill="#fff"/>'
+};
+function mascot(kind,happy){const c=COL[kind];return `<svg viewBox="0 0 200 220" width="100%" height="100%" style="overflow:visible">
+ <ellipse cx="100" cy="206" rx="62" ry="9" fill="rgba(0,0,0,.10)"/>
+ <ellipse cx="72" cy="190" rx="17" ry="11" fill="${c}"/><ellipse cx="128" cy="190" rx="17" ry="11" fill="${c}"/>
+ <path d="M58 22 H142 A46 46 0 0 1 188 68 V118 A46 46 0 0 1 142 164 H84 L46 192 L54 160 A46 46 0 0 1 12 118 V68 A46 46 0 0 1 58 22 Z" fill="${c}"/>
+ <path d="M58 22 H142 A46 46 0 0 1 188 68 V80 Q100 40 12 80 V68 A46 46 0 0 1 58 22 Z" fill="rgba(255,255,255,.16)"/>
+ <g class="eyes" style="transform-origin:100px 86px"><ellipse cx="70" cy="86" rx="17" ry="20" fill="#fff"/><ellipse cx="130" cy="86" rx="17" ry="20" fill="#fff"/>
+ <circle cx="74" cy="89" r="9" fill="#1d1a16"/><circle cx="134" cy="89" r="9" fill="#1d1a16"/><circle cx="77" cy="85" r="3" fill="#fff"/><circle cx="137" cy="85" r="3" fill="#fff"/></g>
+ <circle cx="44" cy="114" r="9" fill="rgba(255,255,255,.35)"/><circle cx="156" cy="114" r="9" fill="rgba(255,255,255,.35)"/>
+ <path d="${happy?'M80 118 Q100 142 120 118 Z':'M84 122 Q100 136 116 122'}" fill="${happy?'#1d1a16':'none'}" stroke="#1d1a16" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+ <g transform="translate(160 150)"><circle r="34" fill="#1d1a16"/><circle r="34" fill="${c}" opacity=".35"/>${ICON[kind]}</g></svg>`}
+function el(cls,css,html,parent){const d=document.createElement('div');d.className='abs '+(cls||'');Object.assign(d.style,css||{});if(html!=null)d.innerHTML=html;(parent||R).appendChild(d);return d}
+const A=(e,kf,start,dur,ease)=>e.animate(kf,{delay:start*1000,duration:dur*1000,fill:'forwards',easing:ease||'cubic-bezier(.2,.9,.3,1.2)'});
+const show=(e,t,d=.35)=>A(e,[{opacity:0,transform:'translateY(30px) scale(.9)'},{opacity:1,transform:'none'}],t,d);
+const hide=(e,t,d=.25)=>A(e,[{opacity:1},{opacity:0}],t,d,'ease-in');
+function char(kind,x,y,size,happy){const w=el('',{left:x+'px',top:y+'px',width:size+'px',height:size*1.1+'px',opacity:0});const bob=document.createElement('div');bob.style.cssText='width:100%;height:100%';bob.innerHTML=mascot(kind,happy);w.appendChild(bob);
+ bob.animate([{transform:'translateY(0) rotate(-1.5deg)'},{transform:'translateY(-14px) rotate(1.5deg)'}],{duration:620+size,iterations:Infinity,direction:'alternate',easing:'ease-in-out',delay:-(x*7%600)});
+ bob.querySelector('.eyes').animate([{transform:'scaleY(1)',offset:0},{transform:'scaleY(1)',offset:.9},{transform:'scaleY(.1)',offset:.95},{transform:'scaleY(1)',offset:1}],{duration:2600,iterations:Infinity,delay:-(x*13%2600)});return w}
+const popIn=(e,t)=>A(e,[{opacity:0,transform:'scale(.2) translateY(80px)'},{opacity:1,transform:'none'}],t,.45);
+const slideIn=(e,t)=>A(e,[{opacity:0,transform:'translateX(-380px) rotate(-12deg)'},{opacity:1,transform:'none'}],t,.45);
+const slideOut=(e,t)=>A(e,[{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-380px) rotate(-12deg)'}],t,.3,'ease-in');
+
+
+const cap=(text,t0,t1,top,size)=>{const c=el('cap',{top:(top||890)+'px',fontSize:(size||54)+'px'},text);show(c,t0,.3);hide(c,t1,.2);return c};
+const NAME={strategist:'Strategist',writer:'Writer',checker:'Fact-checker',designer:'Designer',video:'Video editor',adapter:'Adapter',publisher:'Publisher',analyst:'Analyst'};
+
+/* ---------- beat 1: the ask (0 - 3.0) ---------- */
+const who=el('',{left:'100px',top:'84px',fontSize:'32px',fontWeight:800,color:'#6d655b'},'You');
+const ask=el('bubble',{left:'90px',top:'132px',borderBottomLeftRadius:'8px',fontSize:'56px'},'Handle my social media this week.');show(ask,-.25,.4);
+const boss=char('manager',300,400,460,true);popIn(boss,.6);
+const onit=el('bubble',{left:'740px',top:'350px',background:'#FF6B4A',color:'#fff',borderBottomLeftRadius:'8px',fontSize:'56px'},'On it.');show(onit,1.5);
+hide(ask,2.8);hide(who,2.8);hide(onit,2.8);
+
+/* ---------- beat 2: the team (3.0 - 6.1) ---------- */
+A(boss,[{transform:'none'},{transform:'translate(10px,-440px) scale(.42)'}],2.9,.5,'cubic-bezier(.3,0,.2,1)');
+cap('One manager. Eight specialists.',3.3,5.9,300,58);
+const order=['strategist','writer','checker','designer','video','adapter','publisher','analyst'];
+order.forEach((k,i)=>{const x=62+(i%4)*245,y=i<4?420:680;const c=char(k,x,y,200,false);popIn(c,3.5+i*.13);hide(c,5.9);
+ const l=el('pill',{left:x+100+'px',top:y+215+'px',background:COL[k],fontSize:'26px',padding:'6px 18px',transform:'translateX(-50%)',opacity:0},NAME[k]);
+ A(l,[{opacity:0},{opacity:1}],3.7+i*.13,.25,'ease-out');hide(l,5.9)});
+hide(boss,5.9);
+
+/* ---------- beat 3: one post, down the line (6.2 - 16.5) ---------- */
+const stack=el('',{inset:'0'});
+const back1=el('back',{background:'#DCEAFF'},'',stack),back2=el('back',{background:'#FFE1EE'},'',stack);
+const card=el('card',{},'',stack);show(card,6.15,.4);
+const chips=['Mon','Wed','Fri'].map((d,i)=>{const c=document.createElement('span');c.className='chip';c.textContent=d;card.appendChild(c);A(c,[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'none'}],6.75+i*.16,.3);return c});
+const barsBox=document.createElement('div');barsBox.style.marginTop='30px';card.appendChild(barsBox);
+const W=['100%','92%','78%','96%','60%'];
+const bars=W.map((w,i)=>{const b=document.createElement('div');b.className='bar';barsBox.appendChild(b);A(b,[{width:'0'},{width:w}],8.0+i*.16,.4,'ease-out');return b});
+const scan=el('',{left:'20px',right:'20px',top:'100px',height:'6px',borderRadius:'3px',background:'#19B37B',boxShadow:'0 0 22px 6px rgba(25,179,123,.5)',opacity:0},'',card);
+A(scan,[{opacity:1,top:'100px'},{opacity:1,top:'330px',offset:.9},{opacity:0,top:'330px'}],9.55,.8,'linear');
+const bad=bars[2];
+A(bad,[{background:'#E3DDD3'},{background:'#FF5A5A'}],10.15,.15,'linear');
+A(bad,[{transform:'translateX(0)'},{transform:'translateX(-12px)'},{transform:'translateX(12px)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],10.2,.45,'linear');
+const xb=el('',{right:'18px',top:'192px',width:'56px',height:'56px',borderRadius:'50%',background:'#FF5A5A',color:'#fff',fontSize:'38px',fontWeight:900,textAlign:'center',lineHeight:'56px',opacity:0},'✕',card);
+A(xb,[{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'none'}],10.2,.25);hide(xb,10.8,.15);
+A(bad,[{width:'78%'},{width:'0'}],10.75,.2,'ease-in');
+A(bad,[{background:'#FF5A5A'},{background:'#E3DDD3'}],10.95,.01,'linear');
+A(bad,[{width:'0'},{width:'64%'}],10.98,.3,'ease-out');
+const okb=el('',{right:'-22px',top:'-22px',width:'84px',height:'84px',borderRadius:'50%',background:'#19B37B',color:'#fff',fontSize:'54px',fontWeight:900,textAlign:'center',lineHeight:'84px',boxShadow:'0 6px 0 rgba(0,0,0,.12)',opacity:0},'✓',card);
+A(okb,[{opacity:0,transform:'scale(.2) rotate(-40deg)'},{opacity:1,transform:'none'}],11.15,.35);
+const img=el('img',{},'<svg viewBox="0 0 368 190" width="100%" height="100%"><circle cx="286" cy="58" r="30" fill="#fff" opacity=".85"/><path d="M0 190 L90 92 L150 150 L214 70 L368 190 Z" fill="#fff" opacity=".4"/></svg>',card);
+A(img,[{opacity:0,transform:'scale(.5) translateY(60px)'},{opacity:1,transform:'none'}],11.75,.4);
+const play=el('',{left:'50%',bottom:'86px',width:'90px',height:'90px',marginLeft:'-45px',borderRadius:'50%',background:'#1d1a16',opacity:0},'<svg viewBox="-45 -45 90 90"><path d="M-12 -20 L22 0 L-12 20 Z" fill="#fff"/></svg>',card);
+A(play,[{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'none'}],13.05,.3);
+A(back1,[{opacity:0,transform:'none'},{opacity:1,transform:'translate(-46px,6px) rotate(-9deg)'}],14.15,.4);
+A(back2,[{opacity:0,transform:'none'},{opacity:1,transform:'translate(46px,6px) rotate(9deg)'}],14.25,.4);
+[['X','#1d1a16',548],['LinkedIn','#2F6FEB',640],['Instagram','#E1457A',812]].forEach(([n,c,x],i)=>{const t=el('tab',{left:x+'px',top:'170px',background:c},n,stack);A(t,[{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],14.4+i*.15,.3)});
+const ready=el('pill',{left:'600px',top:'470px',background:'#19B37B',fontSize:'50px',padding:'14px 34px',boxShadow:'0 8px 0 rgba(0,0,0,.14)',opacity:0},'Ready to post',stack);
+A(ready,[{opacity:0,transform:'scale(2.2) rotate(-18deg)'},{opacity:1,transform:'rotate(-7deg)'}],15.5,.35);
+const steps=[['strategist','plans the week',6.3,7.75],['writer','drafts in your words',7.75,9.25],['checker','blocks anything made up',9.25,11.45],['designer','makes the visuals',11.45,12.75],['video','cuts the clips',12.75,13.95],['adapter','fits it to each platform',13.95,15.25],['publisher','packs it for you',15.25,16.55]];
+steps.forEach(([k,what,t0,t1])=>{const c=char(k,110,360,340,false);slideIn(c,t0);slideOut(c,t1-.3);
+ const l=el('pill',{left:'280px',top:'286px',background:COL[k],transform:'translateX(-50%)',opacity:0},NAME[k]);A(l,[{opacity:0},{opacity:1}],t0+.12,.2,'ease-out');hide(l,t1-.3,.2);
+ cap(what,t0+.15,t1-.28)});
+
+/* ---------- beat 4: you hit post (16.5 - 19.3) ---------- */
+A(stack,[{transform:'none'},{transform:'translate(-173px,-150px) scale(.68)'}],16.55,.5,'cubic-bezier(.3,0,.2,1)');
+const btn=el('btn',{top:'730px'},'Post');show(btn,17.0);
+const btn2=el('btn',{top:'730px',background:'#19B37B'},'Posted');
+const cur=el('',{left:'0',top:'0',width:'70px',height:'70px',opacity:0},'<svg viewBox="0 0 24 24" width="70" height="70"><path d="M5 2 L5 19 L9.5 15 L12.5 22 L15.5 20.6 L12.6 14 L19 14 Z" fill="#fff" stroke="#1d1a16" stroke-width="1.6" stroke-linejoin="round"/></svg>');
+A(cur,[{opacity:1,transform:'translate(900px,1060px)'},{opacity:1,transform:'translate(560px,790px)'}],17.35,.6,'cubic-bezier(.3,0,.2,1)');
+A(btn,[{transform:'none'},{transform:'scale(.92)'},{transform:'none'}],18.0,.25,'ease-out');
+A(btn2,[{opacity:0},{opacity:1}],18.12,.15,'linear');
+cap('You hit post. The agents never do.',17.1,19.1,900,50);
+hide(stack,19.1);hide(btn,19.1);hide(btn2,19.1);hide(cur,19.1);
+
+/* ---------- beat 5: it learns (19.3 - 21.5) ---------- */
+const an=char('analyst',110,360,340,false);slideIn(an,19.3);slideOut(an,21.2);
+const al=el('pill',{left:'280px',top:'286px',background:COL.analyst,transform:'translateX(-50%)',opacity:0},'Analyst');A(al,[{opacity:0},{opacity:1}],19.42,.2,'ease-out');hide(al,21.2,.2);
+const chart=el('card',{height:'440px',top:'320px'},'');show(chart,19.35,.35);hide(chart,21.2);
+['42%','78%','55%','92%'].forEach((h,i)=>{const b=el('',{left:(50+i*92)+'px',bottom:'40px',width:'64px',height:'0',borderRadius:'14px 14px 6px 6px',background:i==3?COL.analyst:'#D9DCFB'},'',chart);A(b,[{height:'0'},{height:h}],19.7+i*.14,.45,'ease-out')});
+cap('learns from the results',19.45,21.2);
+
+/* ---------- beat 6: the name (21.5 - 24) ---------- */
+const hero=char('manager',400,110,280,true);popIn(hero,21.5);
+const t1=el('end',{top:'440px',fontSize:'132px',fontWeight:900,letterSpacing:'-3px'},'Publicist');show(t1,21.75,.4);
+const t2=el('end',{top:'606px',fontSize:'50px',fontWeight:700,color:'#3a352e'},'Your AI social media manager.');show(t2,22.0,.4);
+const t3=el('end',{top:'684px',fontSize:'40px',fontWeight:600,color:'#6d655b'},'9 agents. 16 platforms. You hit post.');show(t3,22.2,.4);
+const t4=el('end',{top:'770px',fontSize:'42px',fontWeight:800,color:'#FF6B4A'},'github.com/prateekjain98/publicist');show(t4,22.45,.4);
+order.forEach((k,i)=>{const c=char(k,84+i*116,880,100,false);popIn(c,22.5+i*.07)});
+</script>
