@@ -22,7 +22,7 @@ Prefer the `video-edit` skill. Generated video costs money per second, needs a l
 
 | Need | Route |
 |---|---|
-| Explain an idea with text, charts or diagrams | Motion graphics from HTML: slides from `post-image` and `chart`, shown in sequence with a voiceover the owner records |
+| Explain an idea with text, charts or diagrams | The `explainer-video` skill: an animation rendered from HTML, free and exact |
 | Show a product or screen | Screen recording, then `video-edit` |
 | A few seconds of atmosphere between real shots | One generated clip, drafted at the lowest tier |
 | Whole video generated | Last resort; storyboard first |

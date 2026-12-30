@@ -1,8 +1,12 @@
 # Publicist
 
-**Your AI social media manager.** Tell it what happened at work this week. It turns that into posts, carousels, charts and short videos for every platform, in your own voice. Then it tracks what worked and gets better every week.
+**Your AI social media manager.** Tell it what happened at work this week. It turns that into posts, carousels, charts and short videos for every platform, in your own voice. Then it tracks what worked and gets better after every post.
 
 You stay in control. Nothing goes live until you hit post.
+
+[![Watch the 36-second demo](assets/publicist-demo-poster.png)](assets/publicist-demo.mp4)
+
+A 36-second demo with sound. It was made with this repo's `explainer-video` skill; the narrator is a synthetic voice.
 
 ## What it does for you
 
@@ -40,7 +44,19 @@ Each specialist has its own instructions and its own limits in `agents/`, and th
 1. **You talk.** "We shipped the new inbox on Tuesday and one thing surprised us."
 2. **It writes, checks and designs.** A LinkedIn post, a carousel, an X thread and a short clip, each made for its platform.
 3. **You review and hit post.** Paste it in, or approve the draft in your scheduler.
-4. **It learns.** A week later it asks for the numbers and adjusts what it writes next.
+4. **It learns.** A week after each post it asks for the numbers and adjusts what it writes next.
+
+## It improves itself
+
+Every time a post's results come in, the team checks its running tests and opens new ones. Each test changes one thing about how it works and says in advance what should happen.
+
+- **Tests run side by side.** Up to three at once, each on a different part of a post (the opening, the format, the timing), compared with posts that did not carry the change. Posts on a feed can't be shown to matched audiences, so this is a structured comparison, not a laboratory A/B test.
+- **One change, one prediction.** For example: "posts that open with something you decided get 1.5 times the saves of posts that open with a topic, over the next six posts."
+- **Scored on your real results.** If the prediction fails, the change is undone and the rule is retired with the numbers.
+- **It scores itself.** The team tracks how many of its own predictions held. Under 40% means it is guessing, and it has to fix its own method.
+- **Outside evidence.** `strategy/_what-works.md` lists patterns seen in posts that went very viral, each marked as seen or tested.
+
+The loop can rewrite skills and agents, on a branch you approve. It cannot change the trust rules below.
 
 ## Why you can trust it with your name
 
@@ -51,7 +67,7 @@ Each specialist has its own instructions and its own limits in `agents/`, and th
 
 The rules behind this are in `strategy/_platform-rules.md`. Earlier versions of this repo automated posting; those files are in git history only.
 
-Works with Claude Code and other agents that read the [Agent Skills](https://agentskills.io) format. Open source, and it needs no paid API.
+Works with Claude Code and other agents that read the [Agent Skills](https://agentskills.io) format. It is free and needs no paid API.
 
 ## Start
 
@@ -77,8 +93,8 @@ For a session that is only the manager, run `claude --agent publicist` in the fo
 | Group | Skills |
 |---|---|
 | Entry point | `publicist` |
-| Core loop | `create-post`, `claim-check`, `feedback-loop`, `topic-test`, `outreach-prep` |
-| Images and video | `brand-kit`, `post-image`, `infographic`, `chart`, `carousel`, `video-edit`, `video-generate`, `media-disclosure` |
+| Core loop | `create-post`, `claim-check`, `feedback-loop`, `self-improve`, `topic-test`, `outreach-prep` |
+| Images and video | `brand-kit`, `post-image`, `infographic`, `chart`, `carousel`, `video-edit`, `explainer-video`, `video-generate`, `media-disclosure` |
 | Publishing | `publish-handoff` |
 | Platforms | `x`, `linkedin`, `instagram`, `facebook`, `threads`, `tiktok`, `youtube`, `youtube-shorts`, `reddit`, `pinterest`, `bluesky`, `mastodon`, `newsletter`, `medium`, `google-business-profile`, `broadcast-channels` |
 | Writing | `hooks`, `thread`, `caption`, `video-script`, `ad-copy`, `repurpose`, `response` |
@@ -97,7 +113,7 @@ strategy/                   rules shared by every persona
 personas/_template/         copy this to start
 personas/<name>/
   strategy/active/          persona, facts, brand kit, plans
-  feedback/                 posts.csv, posts/, learnings.md
+  feedback/                 posts.csv, posts/, learnings.md, changes.csv
   content/<date>-<slug>/    one packet per post: brief, draft, check, media
 scripts/check_skills.py     validate skills and agents, refresh links
 AGENTS.md                   instructions agents read first
