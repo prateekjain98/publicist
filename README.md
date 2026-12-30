@@ -4,9 +4,9 @@
 
 You stay in control. Nothing goes live until you hit post.
 
-[![Watch the 36-second demo](assets/publicist-demo-poster.png)](assets/publicist-demo.mp4)
+[![Publicist demo: nine agents plan, write, check, design and pack a post](assets/publicist-demo.gif)](assets/publicist-demo.mp4)
 
-A 36-second demo with sound. It was made with this repo's `explainer-video` skill; the narrator is a synthetic voice.
+A silent preview. [Watch the 36-second version with sound](assets/publicist-demo.mp4). It was made with this repo's `explainer-video` skill; the narrator is a synthetic voice.
 
 ## What it does for you
 
