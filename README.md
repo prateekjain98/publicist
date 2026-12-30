@@ -4,9 +4,9 @@
 
 You stay in control. Nothing goes live until you hit post.
 
-[![Publicist demo: nine agents plan, write, check, design and pack a post](assets/publicist-demo.gif)](assets/publicist-demo.mp4)
+https://github.com/user-attachments/assets/359a73d6-65a6-4f35-bc51-78fde95a4451
 
-A silent preview. [Watch the 36-second version with sound](assets/publicist-demo.mp4). It was made with this repo's `explainer-video` skill; the narrator is a synthetic voice.
+A 36-second demo with sound. It was made with this repo's `explainer-video` skill; the narrator is a synthetic voice. The file is also at [assets/publicist-demo.mp4](assets/publicist-demo.mp4).
 
 ## What it does for you
 
