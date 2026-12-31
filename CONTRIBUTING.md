@@ -62,6 +62,10 @@ To try a change, open the folder in an agent that reads Agent Skills and ask it 
 - Say what you changed, why, and how you checked it. If you ran it on a real prompt, paste the prompt and the result.
 - **AI-assisted work is welcome, and say so.** Name the tool you used. You are responsible for the change: read every line before you send it, and don't open a pull request you have not run.
 
+## License
+
+Publicist is released under the [MIT license](LICENSE). By sending a pull request you agree that your contribution is released under it too.
+
 ## Questions
 
 Open an issue with the `question` label.

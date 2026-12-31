@@ -136,3 +136,7 @@ Publicist is mostly plain Markdown, so you can improve it without writing much c
 ## Privacy
 
 If this repo is public, so are your persona, facts and results. Keep confidential details, contact lists and private messages out, or keep your copy private.
+
+## License
+
+[MIT](LICENSE).
