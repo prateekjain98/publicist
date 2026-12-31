@@ -1,0 +1,34 @@
+name: Idea
+description: A new platform, format, skill or improvement.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the situation, not the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: The six rules
+      options:
+        - label: This does not post, reply, like, follow or message for anyone, and does not automate a social platform in a browser.
+          required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Would you build it?
+      options:
+        - "Yes"
+        - "With some help"
+        - "No"
+    validations:
+      required: true
