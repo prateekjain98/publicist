@@ -111,6 +111,9 @@ agents/<name>.md            the manager and eight specialists
 skills/<name>/SKILL.md      what the specialists know, one skill per folder
 strategy/                   rules shared by every persona
 personas/_template/         copy this to start
+personas/prateek/           example: a person, built from his public website
+personas/atomsai/           example: a company, built from its public website
+personas/demo/              a made-up persona for trying the fact-checker
 personas/<name>/
   strategy/active/          persona, facts, brand kit, plans
   feedback/                 posts.csv, posts/, learnings.md, changes.csv

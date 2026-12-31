@@ -30,7 +30,7 @@ The six rules in [`AGENTS.md`](AGENTS.md) are the point of the project. A change
 - posts, replies, likes, follows or messages on someone's behalf, or automates a social platform in a browser;
 - invents personal facts, numbers or quotes;
 - hides that AI was used, or helps content evade AI detection;
-- adds a real person's or a real brand's persona, facts or results to this repository. Keep those in your own copy.
+- adds a real person's or a real brand's persona, facts or results to this repository. Keep those in your own copy. The two examples here, `personas/prateek` and `personas/atomsai`, are the maintainer's and are built only from public web pages.
 
 ## Set up
 
