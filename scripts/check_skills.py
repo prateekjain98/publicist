@@ -100,6 +100,21 @@ def check_agents(skill_names):
     return names, errors
 
 
+def make_link(dest, target):
+    try:
+        dest.symlink_to(target, target_is_directory=True)
+    except OSError as e:
+        if os.name != "nt":
+            raise
+        sys.exit(
+            f"Could not create the link {dest} -> {target}: {e}\n"
+            "On Windows, creating symbolic links needs Developer Mode "
+            "(Settings > System > For developers > Developer Mode) or an "
+            "administrator terminal. Switch one of those on and run this "
+            "again. Links already created are fine to leave in place."
+        )
+
+
 def link_agents():
     dest = ROOT / ".claude" / "agents"
     if not AGENTS.is_dir():
@@ -111,7 +126,7 @@ def link_agents():
     elif dest.exists():
         sys.exit(f"{dest} exists and is not a link. Move it, then run again.")
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.symlink_to("../agents")
+    make_link(dest, "../agents")
 
 
 def link(names):
@@ -129,7 +144,7 @@ def link(names):
                 dest.unlink()
             elif dest.exists():
                 sys.exit(f"{dest} exists and is not a link. Move it, then run again.")
-            dest.symlink_to(target)
+            make_link(dest, target)
 
 
 def main():
