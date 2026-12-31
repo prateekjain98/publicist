@@ -1,0 +1,35 @@
+name: Bad result or bug
+description: Publicist wrote something wrong, invented a detail, broke a platform rule, or a script failed.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: asked
+    attributes:
+      label: What you asked for
+      description: The prompt, as close to word for word as you can. Remove anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What you got
+      description: The output or the error. Remove anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model
+      description: For example, Claude Code with Sonnet, Codex, Cursor.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Skill or agent involved, if you know

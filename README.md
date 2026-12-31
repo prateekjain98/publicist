@@ -125,6 +125,14 @@ AGENTS.md                   instructions agents read first
 python3 scripts/check_skills.py --link
 ```
 
+## Contributing
+
+Publicist is mostly plain Markdown, so you can improve it without writing much code. Fix a platform rule that changed, report a draft that sounded wrong, or add a platform that is missing.
+
+- Start with a [good first issue](https://github.com/prateekjain98/publicist/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+- Read the [contributing guide](CONTRIBUTING.md): what gets merged, how to check a change, and how to add a skill.
+- AI-assisted pull requests are welcome when you say so and have run the change yourself.
+
 ## Privacy
 
 If this repo is public, so are your persona, facts and results. Keep confidential details, contact lists and private messages out, or keep your copy private.
