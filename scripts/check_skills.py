@@ -104,7 +104,10 @@ def make_link(dest, target):
     try:
         dest.symlink_to(target, target_is_directory=True)
     except OSError as e:
-        if os.name != "nt":
+        # WinError 1314 is the missing-privilege error. Other Windows
+        # failures (a full disk, a bad path) are not fixed by Developer
+        # Mode, so let those raise with their own error intact.
+        if os.name != "nt" or getattr(e, "winerror", None) != 1314:
             raise
         sys.exit(
             f"Could not create the link {dest} -> {target}: {e}\n"
