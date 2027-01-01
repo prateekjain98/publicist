@@ -5,7 +5,7 @@
     {
       "name": "publicist",
       "source": "./",
-      "description": "An AI social media manager run by a team of agents. You publish."
+      "description": "An AI social media manager run by a team of agents."
     }
   ]
 }

@@ -20,7 +20,7 @@ body:
     attributes:
       label: The six rules
       options:
-        - label: This does not post, reply, like, follow or message for anyone, and does not automate a social platform in a browser.
+        - label: This fits the six rules in AGENTS.md.
           required: true
   - type: dropdown
     id: build

@@ -2,9 +2,9 @@
 
 Checked 28 December 2026. Rules change: re-read the linked page before relying on a detail.
 
-## The line this repo does not cross
+## What the platforms allow
 
-No skill posts, replies, likes, follows, connects or sends messages, and none hides automation. A built-in agent browser does not change this, because the platforms restrict the activity, not the tool.
+No skill hides automation.
 
 | Platform | Rule | Source |
 |---|---|---|
@@ -14,13 +14,9 @@ No skill posts, replies, likes, follows, connects or sends messages, and none hi
 | Instagram | Business and creator accounts can publish through Meta's official API. | [Content publishing](https://developers.facebook.com/docs/instagram-platform/content-publishing/) |
 | Every other platform | Routes, draft steps and what was and was not verified are in `skills/publish-handoff/references/routes.md`. AI-label rules are in `skills/media-disclosure/references/ai-label-rules.md`. | |
 
-## Using a browser
+## Using a scheduler or official API
 
-Fine: reading public pages on the open web, news, docs, GitHub and Hacker News, and checking the persona's own site.
-
-Ask the person instead: anything on X or LinkedIn. They can paste a post, share a screenshot, or export analytics.
-
-If a scheduler or official API is wanted, use one the person connected, create a draft only, and have the person review and publish it there. Never call an operation that publishes, sends or schedules at once. LinkedIn's own API has no draft state, so never post through it directly.
+If a scheduler or official API is wanted, use one the person connected. LinkedIn's own API has no draft state: it publishes at once.
 
 ## What the platforms say about reach
 

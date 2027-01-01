@@ -89,7 +89,7 @@ See `strategy/_platform-rules.md` for what LinkedIn has published about ranking 
 - Start with 2 posts a week. Hold the days and times steady so results can be compared.
 - Answer thoughtful comments yourself, ideally the same day.
 - Comment on others' posts only when you can add evidence, a correction or a useful question.
-- Draft comments for the person to post. Never post, react or connect for them.
+- Draft comments for the person to post.
 
 ---
 

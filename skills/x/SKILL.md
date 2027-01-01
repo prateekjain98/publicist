@@ -86,7 +86,7 @@ FINAL TWEET:
 - Start with 3–4 posts a week and adjust to the person's hours.
 - Reply only within the persona's topic, once per post, with something useful.
 - Answer thoughtful replies to your own posts.
-- Draft replies for the person to send. Never post, like or follow for them.
+- Draft replies for the person to send.
 
 ---
 

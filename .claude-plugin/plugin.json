@@ -1,7 +1,7 @@
 {
   "name": "publicist",
   "version": "0.1.0",
-  "description": "An AI social media manager: a manager agent and eight specialists that plan, write, fact-check, design, edit video, adapt for each platform, hand over and measure. You publish.",
+  "description": "An AI social media manager: a manager agent and eight specialists that plan, write, fact-check, design, edit video, adapt for each platform, hand over and measure.",
   "author": { "name": "Prateek Jain" },
   "homepage": "https://github.com/prateekjain98/publicist",
   "repository": "https://github.com/prateekjain98/publicist",
