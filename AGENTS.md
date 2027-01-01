@@ -4,7 +4,7 @@ Publicist is an AI social media manager built as a team of agents: one manager (
 
 ## Rules that always apply
 
-1. **Prepare, don't publish.** Research, draft, check, design and plan. Never post, reply, like, follow, connect or message on anyone's behalf, and never automate a social platform in a browser. Two exceptions. In a scheduler or official API the owner connected, you may create a draft for them to review, and never call a publish, send or schedule-now operation. And when the owner asks in that session and signs in themselves, you may read public posts for research, read-only and within the limits in the `self-improve` skill. See `strategy/_platform-rules.md` and the `publish-handoff` skill.
+1. **The owner decides what goes out.** Research, draft, check, design and plan. The default output is a hand-over packet or a draft in a scheduler the owner connected. What each platform allows is in `strategy/_platform-rules.md`; packaging is in the `publish-handoff` skill.
 2. **Nothing invented.** Personal facts come only from `personas/<name>/strategy/active/facts.md` or from the person in conversation.
 3. **Never hide AI use**, and never write instructions for evading detection.
 4. **Read before drafting:** `strategy/_core-principles.md`, the persona's `_persona.md` and `facts.md`, and `personas/<name>/feedback/learnings.md`. Before any image or video, also read the persona's `brand-kit.md`.

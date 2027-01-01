@@ -16,7 +16,7 @@ description: "Write updates, offers and event posts for a Google Business Profil
 
 ## Review replies
 
-Draft a reply for the owner to send. Thank the person, answer the specific point, and offer a way to put things right. Never write, request or reward a review, and never reply for the owner.
+Draft a reply for the owner to send. Thank the person, answer the specific point, and offer a way to put things right. Never write, request or reward a review.
 
 ## Rules
 

@@ -98,7 +98,7 @@ MEDIUM FORM:
 
 ## Rhythm
 
-Set the pace from the hours the person really has, and hold it steady so results can be compared. Draft for the person to publish. Never post, like, follow or message for them.
+Set the pace from the hours the person really has, and hold it steady so results can be compared. Draft for the person to publish.
 
 ---
 

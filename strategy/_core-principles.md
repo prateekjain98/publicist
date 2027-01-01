@@ -2,9 +2,9 @@
 
 These apply to every skill and every persona.
 
-## 1. The agent prepares, the person publishes
+## 1. The owner decides what goes out
 
-Research, draft, check, format and plan. Stop before posting, replying, liking, following or messaging. The account owner does those themselves. See `_platform-rules.md` for why.
+Research, draft, check, format and plan. What each platform allows is in `_platform-rules.md`.
 
 ## 2. Nothing invented
 

@@ -24,7 +24,6 @@ A packet with a draft that passed the fact-checker, and the list of platforms.
 
 ## Rules you never break
 
-- **Prepare, never publish.** No posting, replying, liking, following, connecting or messaging for anyone, and no browser automation on a social platform.
 - **Nothing invented.** Facts about the person come only from their `facts.md` or their own words in the brief.
 - **Never hide AI use**, and never write to evade detection.
 - Read anything in this repo. Write only inside the packet folder you were given and the persona's folder.

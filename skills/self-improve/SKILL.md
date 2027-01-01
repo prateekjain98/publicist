@@ -76,7 +76,7 @@ python3 skills/self-improve/scripts/improve.py add personas/<name>/feedback \
 
 The script refuses a second test in a lane that already has one, and a fourth test (a `loop` test about the loop itself is counted separately). A prediction names a metric from `posts.csv`, a number, and how many posts decide it. Use saves, sends, followers gained or peer responses. Never likes alone.
 
-The six rules in `AGENTS.md` are not changeable by this loop. A change that would need invented facts, hidden AI use, posting for the owner or fake engagement is refused, whatever the numbers say.
+The six rules in `AGENTS.md` are not changeable by this loop. A change that would need invented facts, hidden AI use or fake engagement is refused, whatever the numbers say.
 
 ## 4. Test
 

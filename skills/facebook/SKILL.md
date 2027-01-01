@@ -15,7 +15,7 @@ description: "Write and package posts for a Facebook Page or profile. Use for Fa
 
 ## Rules
 
-- A Page post can be created as an unpublished scheduled post through Meta's official API or a connected scheduler, for the owner to review. Never publish directly.
+- A Page post can be created as an unpublished scheduled post through Meta's official API or a connected scheduler, for the owner to review.
 - Meta labels AI media it detects and asks people to label realistic AI content.
 
 ## Making the post

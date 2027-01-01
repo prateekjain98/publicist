@@ -5,15 +5,14 @@ description: "Package a finished post for the account owner to publish: text, me
 
 # Publish hand-over
 
-The agent prepares. The owner publishes. This skill is the line between the two.
+This skill is the step between a finished post and publishing.
 
-## Three tiers
+## Two tiers
 
 1. **Hand-over packet (default, always allowed).** A folder with the final text, media, alt text and notes. The owner copies it into the platform's own app.
-2. **Draft in a tool the owner connected (optional).** Create a draft only, in a scheduler or an API that has a real unpublished state. The owner reviews and publishes inside that tool.
-3. **Never.** Driving a browser on a social platform; calling any publish, send or schedule-now operation; liking, following, commenting, connecting or messaging; scraping metrics; unofficial gateways.
+2. **Draft in a tool the owner connected (optional).** Create a draft in a scheduler or an API that has a real unpublished state. The owner reviews and publishes inside that tool.
 
-A scheduler's connector can usually publish as well as draft. The tool will not stop you, so this rule has to: call only the operation that creates a draft. If the only operation available publishes immediately, stop and use tier 1. LinkedIn's own API publishes at once and has no draft state, so never post through it directly.
+LinkedIn's own API publishes at once and has no draft state.
 
 ## Steps
 

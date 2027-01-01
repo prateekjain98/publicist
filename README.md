@@ -2,7 +2,7 @@
 
 **Your AI social media manager.** Tell it what happened at work this week. It turns that into posts, carousels, charts and short videos for every platform, in your own voice. Then it tracks what worked and gets better after every post.
 
-You stay in control. Nothing goes live until you hit post.
+You stay in control.
 
 https://github.com/user-attachments/assets/359a73d6-65a6-4f35-bc51-78fde95a4451
 
@@ -60,7 +60,7 @@ The loop can rewrite skills and agents, on a branch you approve. It cannot chang
 
 ## Why you can trust it with your name
 
-- **It never posts, likes, follows or messages for you.** X and LinkedIn ban accounts for that. Publicist prepares; you publish.
+- **You decide what goes out.** X and LinkedIn can ban accounts for automated activity, so the default is a finished post for you to publish.
 - **It never invents a story or a number about you.**
 - **It never hides that AI helped**, and it tells you when an image needs an AI label.
 - **Text and numbers on images are always exact**, because they are laid out as a page and photographed, not drawn by an image model.
